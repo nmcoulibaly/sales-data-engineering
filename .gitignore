@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Données générées
+data/raw/
+data/processed/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Configuration locale
+.env
+.vscode/
+
+# Système
+.DS_Store
+Thumbs.db

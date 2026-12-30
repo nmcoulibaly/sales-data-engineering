@@ -1,0 +1,26 @@
+services:
+  database:
+    build:
+      context: .
+      dockerfile: Dockerfile.sqlite
+    image: sales-sqlite:1.0
+    volumes:
+      - sales_data:/data
+    healthcheck:
+      test: ["CMD", "sqlite3", "--version"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  etl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - sales_data:/app/data/processed
+
+volumes:
+  sales_data:
